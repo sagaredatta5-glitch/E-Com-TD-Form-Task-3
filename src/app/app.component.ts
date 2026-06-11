@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,11 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'E-Com-TD-Form-Task-3';
+  @ViewChild('reviewForm') reviewForm!:NgForm
+
+  onsubmit(){
+console.log(this.reviewForm.value);
+this.reviewForm.reset()
+
+  }
 }
